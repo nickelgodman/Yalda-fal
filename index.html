@@ -41,9 +41,12 @@
     </header>
 
     <main class="card" id="card">
-      <!-- مرحله ۱: معرفی -->
+      <!-- مرحله ۱: پرسیدن اسم -->
       <section class="stage" id="stage-intro">
-        <p class="hint">با دلی آرام و نیتی پاک، دکمه رو بزن...</p>
+        <label class="ask-name" id="ask-label" for="name-input">🌙 اسمت چیه؟</label>
+        <p class="hint-small" id="hint-small">بگو تا با اسمت صدات بزنم...</p>
+        <input id="name-input" class="name-input" type="text" maxlength="30"
+               placeholder="اسم تو..." autocomplete="given-name" />
         <button class="btn primary" id="btn-fal">فال بگیر ✨</button>
       </section>
 
@@ -54,11 +57,12 @@
           <span class="seed" style="--i:1"></span>
           <span class="seed" style="--i:2"></span>
         </div>
-        <p>در حال ورق زدن دیوان<span class="dots"></span></p>
+        <p>در حال ورق زدن دیوان حافظ برای <span id="loading-name"></span><span class="dots"></span></p>
       </section>
 
       <!-- مرحله ۳: نتیجه -->
       <section class="stage hidden" id="stage-result">
+        <p class="greeting" id="greeting"></p>
         <span class="badge">فال تو</span>
         <div class="poem" id="poem"></div>
         <div class="divider" aria-hidden="true"><span>❋</span></div>
@@ -77,6 +81,7 @@
         <div class="actions">
           <button class="btn ghost" id="btn-again">فال دیگه بگیر 🔄</button>
           <button class="btn ghost" id="btn-copy">کپی فال 📋</button>
+          <button class="btn ghost" id="btn-change-name">تغییر اسم ✏️</button>
         </div>
       </section>
     </main>

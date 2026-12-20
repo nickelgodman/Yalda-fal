@@ -234,6 +234,41 @@ body {
 
 .hint { margin: 0 0 22px; color: #d8d2ec; line-height: 1.9; }
 
+/* ---------- پرسیدن اسم ---------- */
+.ask-name {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--gold-soft);
+}
+.hint-small {
+  margin: 0 0 16px;
+  font-size: .85rem;
+  color: #c9c6dd;
+}
+.name-input {
+  display: block;
+  width: min(100%, 320px);
+  margin: 0 auto 20px;
+  padding: 11px 16px;
+  font: inherit;
+  font-size: .95rem;
+  text-align: center;
+  color: var(--cream);
+  background: rgba(255, 255, 255, .06);
+  border: 1px solid rgba(242, 200, 121, .38);
+  border-radius: 999px;
+  outline: none;
+  transition: border-color .2s ease, box-shadow .2s ease, background .2s ease;
+}
+.name-input::placeholder { color: #8f8aa6; }
+.name-input:focus {
+  background: rgba(255, 255, 255, .1);
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(242, 200, 121, .16);
+}
+
 /* ---------- دکمهها ---------- */
 .btn {
   font: inherit;
@@ -307,6 +342,14 @@ body {
 }
 
 /* ---------- نتیجهٔ فال ---------- */
+.greeting {
+  margin: 0 0 14px;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: var(--gold-soft);
+  animation: rise .55s ease both;
+}
+
 .badge {
   display: inline-block;
   font-size: .78rem;

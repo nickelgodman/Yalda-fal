@@ -96,6 +96,46 @@ const tafsirEl = document.getElementById("tafsir");
 const relatedEl = document.getElementById("related-poem");
 const dateEl = document.getElementById("date");
 
+// ---------- اسم کاربر ----------
+const NAME_KEY = "yalda-fal-name";
+const DEFAULT_NAME = "همسفر یلدایی";
+const nameInput = document.getElementById("name-input");
+const askLabel = document.getElementById("ask-label");
+const hintSmall = document.getElementById("hint-small");
+const loadingNameEl = document.getElementById("loading-name");
+const greetingEl = document.getElementById("greeting");
+
+function cleanName(raw) {
+  const name = String(raw || "").replace(/\s+/g, " ").trim().slice(0, 30);
+  return name || DEFAULT_NAME;
+}
+
+function loadSavedName() {
+  try {
+    const saved = localStorage.getItem(NAME_KEY);
+    if (saved) {
+      const name = cleanName(saved);
+      nameInput.value = name;
+      askLabel.textContent = `👋 خوش برگشتی ${name} جان`;
+      hintSmall.textContent = "اگه خواستی اسمتو عوض کنی، توی همین کادر بنویس.";
+      return name;
+    }
+  } catch (e) {
+    // مرورگر ممکنه ذخیرهسازی رو مسدود کرده باشه — مشکلی پیش نمیاد
+  }
+  return "";
+}
+
+function saveName(name) {
+  try {
+    localStorage.setItem(NAME_KEY, name);
+  } catch (e) {
+    // بیخیال — اسم فقط برای همون بازدید میمونه
+  }
+}
+
+let savedName = loadSavedName();
+
 function updateMotivation() {
   motivationEl.textContent = motivations[secureRandomInt(motivations.length)];
   motivationEl.style.animation = "none";
@@ -158,10 +198,15 @@ function fillLines(container, lines, stagger) {
 }
 
 function getFal() {
+  const name = cleanName(nameInput.value || savedName);
+  saveName(name);
+  savedName = name;
+  loadingNameEl.textContent = name + " جان";
   showStage(stageLoading);
 
   setTimeout(() => {
     const index = nextPoemIndex();
+    greetingEl.textContent = `${name} جان، دیوان حافظ برات ورق خورد:`;
     const fal = poems[index];
 
     fillLines(poemEl, fal.lines, 180);
@@ -180,8 +225,28 @@ function getFal() {
 document.getElementById("btn-fal").addEventListener("click", getFal);
 document.getElementById("btn-again").addEventListener("click", getFal);
 
+nameInput.addEventListener("keydown", (event) => {
+  if (event.key === "Enter") getFal();
+});
+
+document.getElementById("btn-change-name").addEventListener("click", () => {
+  try {
+    localStorage.removeItem(NAME_KEY);
+  } catch (e) {
+    // بیخیال
+  }
+  savedName = "";
+  nameInput.value = "";
+  askLabel.textContent = "🌙 اسمت چیه؟";
+  hintSmall.textContent = "بگو تا با اسمت صدات بزنم...";
+  showStage(stageIntro);
+  nameInput.focus();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 document.getElementById("btn-copy").addEventListener("click", async () => {
-  const text = [...poemEl.querySelectorAll("p")].map(p => p.textContent).join("\n")
+  const text = greetingEl.textContent + "\n\n"
+    + [...poemEl.querySelectorAll("p")].map(p => p.textContent).join("\n")
     + "\n\n" + tafsirEl.textContent
     + "\n\n" + [...relatedEl.querySelectorAll("p")].map(p => p.textContent).join("\n")
     + "\n\n" + dateEl.textContent;
