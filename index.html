@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شب یلدا · فال حافظ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- بکگراند مایع / liquid glass -->
+  <div class="liquid-bg" aria-hidden="true">
+    <span class="blob blob-1"></span>
+    <span class="blob blob-2"></span>
+    <span class="blob blob-3"></span>
+    <span class="blob blob-4"></span>
+  </div>
+
+  <!-- آسمان پر ستاره -->
+  <div class="sky" id="sky" aria-hidden="true"></div>
+  <div class="moon" aria-hidden="true"></div>
+  <div class="haze" aria-hidden="true"></div>
+
+  <div class="page">
+    <!-- پیام انگیزشی رندوم (کنار ماه، بالای صفحه) -->
+    <p class="motivation" id="motivation"></p>
+
+    <header class="header">
+      <p class="eyebrow">🌙 شب چله · بلندترین شب سال</p>
+      <h1>فال حافظ</h1>
+      <p class="subtitle">دیوان حافظ رو ورق بزن، یه فال بگیر و شب یلدات رو روشن کن.</p>
+      <!-- تصاویر سهبعدی Fluent Emoji (MIT) + درخشش نئونی با CSS -->
+      <div class="decor" aria-hidden="true">
+        <img class="deco-img" src="assets/watermelon.png" alt="" style="--glow: rgba(255,80,120,.55); --delay: 0s">
+        <img class="deco-img" src="assets/peach.png" alt="" style="--glow: rgba(255,150,90,.55); --delay: .3s">
+        <img class="deco-img" src="assets/cherries.png" alt="" style="--glow: rgba(255,60,90,.55); --delay: .6s">
+        <img class="deco-img" src="assets/grapes.png" alt="" style="--glow: rgba(175,100,255,.55); --delay: .9s">
+        <img class="deco-img" src="assets/tangerine.png" alt="" style="--glow: rgba(255,160,40,.55); --delay: 1.2s">
+        <img class="deco-img" src="assets/pomegranate-real.png" alt="" style="--glow: rgba(255,60,80,.6); --delay: 1.5s">
+        <img class="deco-img" src="assets/chestnut.png" alt="" style="--glow: rgba(200,140,90,.55); --delay: 1.8s">
+      </div>
+    </header>
+
+    <main class="card" id="card">
+      <!-- مرحله ۱: معرفی -->
+      <section class="stage" id="stage-intro">
+        <p class="hint">با دلی آرام و نیتی پاک، دکمه رو بزن...</p>
+        <button class="btn primary" id="btn-fal">فال بگیر ✨</button>
+      </section>
+
+      <!-- مرحله ۲: لودینگ مینیمال یلدایی -->
+      <section class="stage hidden" id="stage-loading">
+        <div class="loading-moon" aria-hidden="true">
+          <span class="seed" style="--i:0"></span>
+          <span class="seed" style="--i:1"></span>
+          <span class="seed" style="--i:2"></span>
+        </div>
+        <p>در حال ورق زدن دیوان<span class="dots"></span></p>
+      </section>
+
+      <!-- مرحله ۳: نتیجه -->
+      <section class="stage hidden" id="stage-result">
+        <span class="badge">فال تو</span>
+        <div class="poem" id="poem"></div>
+        <div class="divider" aria-hidden="true"><span>❋</span></div>
+        <div class="tafsir-box">
+          <span class="tafsir-title">تفسیر فال</span>
+          <p id="tafsir"></p>
+        </div>
+
+        <!-- کادر ابیات همخوان -->
+        <div class="related">
+          <span class="related-title">همخوانِ فال · بیتی دیگه از حافظ</span>
+          <div class="related-poem" id="related-poem"></div>
+        </div>
+
+        <p class="date" id="date"></p>
+        <div class="actions">
+          <button class="btn ghost" id="btn-again">فال دیگه بگیر 🔄</button>
+          <button class="btn ghost" id="btn-copy">کپی فال 📋</button>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="telegram" href="https://t.me/YASHATMC" target="_blank" rel="noopener">📨 @YASHATMC</a>
+      <p>یلداتون مبارک 💛</p>
+      <small class="credit">Icons by <a href="https://www.realisticicon.com" target="_blank" rel="noopener">Realistic Icon</a></small>
+    </footer>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

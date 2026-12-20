@@ -1,0 +1,395 @@
+* { box-sizing: border-box; }
+
+:root {
+  --gold: #f2c879;
+  --gold-soft: #ffe6ad;
+  --cream: #fdf6e8;
+}
+
+html, body { min-height: 100%; }
+
+body {
+  margin: 0;
+  font-family: Vazir, Sahel, "Noto Naskh Arabic", Tanha, Tahoma, sans-serif;
+  color: var(--cream);
+  background: linear-gradient(160deg, #050814 0%, #0c1230 45%, #15112b 100%);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ---------- بکگراند مایع (liquid background) ---------- */
+.liquid-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.blob {
+  position: absolute;
+  border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%;
+  filter: blur(80px);
+  opacity: .42;
+  mix-blend-mode: screen;
+}
+.blob-1 {
+  width: 420px; height: 420px;
+  background: #5b3fd6;
+  top: -120px; right: -80px;
+  animation: float-a 20s ease-in-out infinite alternate, morph 12s ease-in-out infinite alternate;
+}
+.blob-2 {
+  width: 380px; height: 380px;
+  background: #0e7c8c;
+  bottom: -140px; left: -100px;
+  animation: float-b 24s ease-in-out infinite alternate, morph 15s ease-in-out infinite alternate-reverse;
+}
+.blob-3 {
+  width: 300px; height: 300px;
+  background: #a84b7a;
+  top: 38%; left: 42%;
+  opacity: .3;
+  animation: float-c 18s ease-in-out infinite alternate, morph 10s ease-in-out infinite alternate;
+}
+.blob-4 {
+  width: 260px; height: 260px;
+  background: #c08430;
+  top: 12%; left: 4%;
+  opacity: .26;
+  animation: float-b 27s ease-in-out infinite alternate-reverse, morph 14s ease-in-out infinite alternate;
+}
+@keyframes float-a {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-70px, 90px) scale(1.22); }
+  100% { transform: translate(50px, 40px) scale(.92); }
+}
+@keyframes float-b {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(80px, -60px) scale(1.18); }
+  100% { transform: translate(-40px, 70px) scale(.95); }
+}
+@keyframes float-c {
+  0%   { transform: translate(0, 0) scale(1); }
+  50%  { transform: translate(-90px, -50px) scale(1.25); }
+  100% { transform: translate(60px, 80px) scale(.9); }
+}
+@keyframes morph {
+  0%   { border-radius: 45% 55% 60% 40% / 50% 45% 55% 50%; }
+  50%  { border-radius: 60% 40% 45% 55% / 45% 60% 40% 55%; }
+  100% { border-radius: 40% 60% 55% 45% / 60% 40% 55% 45%; }
+}
+
+/* ---------- آسمان و ستارهها ---------- */
+.sky { position: fixed; inset: 0; pointer-events: none; }
+.star {
+  position: absolute;
+  background: #fff;
+  border-radius: 50%;
+  opacity: .75;
+  animation: twinkle 3s ease-in-out infinite alternate;
+}
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.8); }
+  to   { opacity: .95; transform: scale(1.15); }
+}
+
+.moon {
+  position: fixed;
+  top: -90px;
+  right: -70px;
+  width: 240px;
+  height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 32%, #fff8dc 0%, #f6d485 45%, #d79a46 100%);
+  box-shadow: 0 0 60px 18px rgba(246, 212, 133, .28);
+  opacity: .92;
+  pointer-events: none;
+}
+.haze {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(500px 350px at 88% 4%, rgba(255, 220, 150, .08), transparent 70%);
+  pointer-events: none;
+}
+
+/* ---------- چیدمان ---------- */
+.page {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 40px 20px 30px;
+}
+
+.motivation {
+  margin: 0 6px 18px;
+  min-height: 1.7em;
+  text-align: right;
+  font-size: .84rem;
+  line-height: 1.8;
+  color: var(--gold-soft);
+  text-shadow: 0 2px 12px rgba(0, 0, 0, .65);
+  animation: fade-up .7s ease both;
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.header { text-align: center; margin-bottom: 26px; }
+.eyebrow {
+  display: inline-block;
+  margin: 0 0 10px;
+  font-size: .85rem;
+  color: var(--gold);
+  letter-spacing: .04em;
+}
+.header h1 {
+  margin: 0;
+  font-family: "Scheherazade New", "Noto Naskh Arabic", serif;
+  font-size: clamp(2.4rem, 9vw, 4rem);
+  font-weight: 700;
+  color: var(--gold-soft);
+  text-shadow: 0 0 28px rgba(242, 200, 121, .35);
+}
+.subtitle {
+  margin: 8px auto 0;
+  max-width: 440px;
+  font-size: .95rem;
+  line-height: 1.9;
+  color: #c9c6dd;
+}
+.decor {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.deco-img {
+  width: 38px;
+  height: 38px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 7px var(--glow)) drop-shadow(0 0 16px var(--glow));
+  animation: deco-float 3.6s ease-in-out infinite alternate;
+  animation-delay: var(--delay, 0s);
+  transition: transform .2s ease;
+}
+.deco-img:hover { transform: scale(1.18); }
+@keyframes deco-float {
+  from { transform: translateY(0) rotate(-4deg); }
+  to   { transform: translateY(-6px) rotate(5deg); }
+}
+
+/* ---------- کارت شیشهای ---------- */
+.card {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(255,255,255,.16), rgba(255,255,255,.05) 45%, rgba(242,200,121,.10));
+  border: 1px solid rgba(255,255,255,.24);
+  border-radius: 26px;
+  padding: 30px 24px;
+  box-shadow:
+    inset 0 1px 1px rgba(255,255,255,.4),
+    inset 0 -1px 0 rgba(255,255,255,.08),
+    0 24px 60px rgba(0,0,0,.35);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  inset: -60%;
+  background: linear-gradient(115deg, transparent 38%, rgba(255,255,255,.18) 49%, transparent 60%);
+  transform: translateX(-65%) rotate(8deg);
+  animation: sheen 8s ease-in-out infinite;
+  pointer-events: none;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(120% 80% at 0% 0%, rgba(255,255,255,.12), transparent 55%);
+  pointer-events: none;
+}
+@keyframes sheen {
+  0%, 18%   { transform: translateX(-65%) rotate(8deg); }
+  72%, 100% { transform: translateX(65%) rotate(8deg); }
+}
+.card.reveal { animation: pop .45s ease-out; }
+@keyframes pop {
+  0%   { transform: scale(.97) translateY(8px); opacity: .6; }
+  100% { transform: scale(1) translateY(0); opacity: 1; }
+}
+
+.stage { width: 100%; position: relative; z-index: 2; }
+.hidden { display: none !important; }
+
+.hint { margin: 0 0 22px; color: #d8d2ec; line-height: 1.9; }
+
+/* ---------- دکمهها ---------- */
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 12px 26px;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+.btn.primary {
+  border: none;
+  color: #2a1c07;
+  background: linear-gradient(135deg, #ffe6ad, #eab55c);
+  box-shadow: 0 8px 24px rgba(234, 181, 92, .3);
+}
+.btn.primary:hover { box-shadow: 0 12px 30px rgba(234, 181, 92, .45); }
+.btn.ghost {
+  color: var(--gold-soft);
+  background: rgba(255,255,255,.05);
+  border: 1px solid rgba(242, 200, 121, .35);
+  font-size: .88rem;
+  padding: 9px 18px;
+}
+.btn.ghost:hover { background: rgba(242, 200, 121, .12); }
+
+/* ---------- لودینگ یلدایی ---------- */
+.loading-moon {
+  width: 52px;
+  height: 52px;
+  margin: 0 auto 18px;
+  border-radius: 50%;
+  position: relative;
+  background: radial-gradient(circle at 35% 32%, #fff6d5, #edc26f 60%, #b9792e);
+  box-shadow: 0 0 26px rgba(242, 200, 121, .4), inset -6px -6px 12px rgba(0,0,0,.15);
+  animation: moon-pulse 1.6s ease-in-out infinite;
+}
+@keyframes moon-pulse {
+  0%, 100% { transform: scale(.96); box-shadow: 0 0 22px rgba(242,200,121,.3); }
+  50%      { transform: scale(1.06); box-shadow: 0 0 42px rgba(242,200,121,.6); }
+}
+.seed {
+  position: absolute;
+  left: 50%; top: 50%;
+  width: 8px; height: 8px;
+  margin: -4px;
+  border-radius: 50%;
+  background: #d8503f;
+  box-shadow: 0 0 8px rgba(216, 80, 63, .75);
+  animation: seed-orbit 1.8s linear infinite;
+}
+@keyframes seed-orbit {
+  from { transform: rotate(calc(var(--i) * 120deg)) translateX(42px); }
+  to   { transform: rotate(calc(var(--i) * 120deg + 360deg)) translateX(42px); }
+}
+#stage-loading p { color: #d8d2ec; }
+.dots::after {
+  content: "";
+  display: inline-block;
+  width: 1.4em;
+  text-align: left;
+  animation: dots 1.6s steps(4, end) infinite;
+}
+@keyframes dots {
+  0%       { content: ""; }
+  25%      { content: "."; }
+  50%      { content: ".."; }
+  75%, 100%{ content: "..."; }
+}
+
+/* ---------- نتیجهٔ فال ---------- */
+.badge {
+  display: inline-block;
+  font-size: .78rem;
+  color: var(--gold);
+  border: 1px solid rgba(242, 200, 121, .4);
+  border-radius: 999px;
+  padding: 4px 14px;
+  margin-bottom: 18px;
+}
+.poem p {
+  margin: 0 0 6px;
+  font-family: "Scheherazade New", "Noto Naskh Arabic", serif;
+  font-size: clamp(1.15rem, 4.4vw, 1.6rem);
+  line-height: 2;
+  color: var(--gold-soft);
+  opacity: 0;
+  animation: rise .5s ease forwards;
+}
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.divider { margin: 16px 0; color: rgba(242, 200, 121, .55); }
+
+.tafsir-box {
+  background: rgba(0,0,0,.22);
+  border-right: 3px solid var(--gold);
+  border-radius: 12px;
+  padding: 14px 16px;
+  text-align: right;
+}
+.tafsir-title { font-size: .8rem; color: var(--gold); font-weight: 700; }
+.tafsir-box p { margin: 6px 0 0; font-size: .95rem; line-height: 1.95; color: #e7e1f2; }
+
+.related {
+  margin-top: 14px;
+  border: 1px dashed rgba(242, 200, 121, .45);
+  border-radius: 14px;
+  padding: 13px 16px;
+  background: rgba(18, 14, 44, .38);
+  text-align: right;
+}
+.related-title { display: block; font-size: .76rem; color: var(--gold); margin-bottom: 6px; }
+.related-poem p {
+  margin: 0 0 4px;
+  font-family: "Scheherazade New", "Noto Naskh Arabic", serif;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  color: #efe3c8;
+  animation: rise .5s ease both;
+}
+
+.date { font-size: .78rem; color: #9d98b8; margin: 16px 0; }
+.actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+
+/* ---------- فوتر و تلگرام ---------- */
+footer { text-align: center; margin-top: 24px; font-size: .85rem; color: #aaa5c0; }
+footer p { margin: 6px 0 0; }
+.credit { display: block; margin-top: 8px; font-size: .65rem; opacity: .55; }
+.credit a { color: inherit; text-decoration: underline; }
+.telegram {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 6px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  color: #eaf4ff;
+  background: linear-gradient(135deg, rgba(43,159,218,.32), rgba(25,91,160,.32));
+  border: 1px solid rgba(120,190,240,.45);
+  box-shadow: 0 6px 20px rgba(0,0,0,.25);
+  transition: transform .18s ease, background .18s ease;
+}
+.telegram:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(135deg, rgba(43,159,218,.55), rgba(25,91,160,.5));
+}
+
+@media (max-width: 420px) {
+  .card { padding: 22px 16px; }
+  .moon { width: 170px; height: 170px; top: -70px; right: -55px; }
+  .blob-1 { width: 300px; height: 300px; }
+  .blob-2 { width: 280px; height: 280px; }
+}
